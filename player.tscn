@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://1dg0s4b8dw03"]
+
+[ext_resource type="Script" uid="uid://y4bdyuwsjpsq" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jvjj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uthgg"]
+size = Vector2(14, 20)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=900747297]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736392529]
+shape = SubResource("RectangleShape2D_0jvjj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1329746593]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1348732585]
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=74398770]
+offset_left = 13.0
+offset_top = -10.0
+offset_right = 19.0
+offset_bottom = -4.0
+
+[node name="ColorRect2" type="ColorRect" parent="Node2D" unique_id=447105688]
+offset_left = 13.0
+offset_top = 4.0
+offset_right = 19.0
+offset_bottom = 10.0
+
+[node name="Area2D" type="Area2D" parent="Node2D" unique_id=1012955454]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=2000424753]
+position = Vector2(17, 0)
+shape = SubResource("RectangleShape2D_uthgg")
+
+[connection signal="body_entered" from="Node2D/Area2D" to="." method="_on_area_2d_body_entered"]
